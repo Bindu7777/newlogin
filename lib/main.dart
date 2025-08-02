@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
 import 'screens/welcome_screen.dart';
+import 'screens/login_screen.dart';
+import 'screens/signup_screen.dart';
 
-void main() {
-  runApp(const VendorCRM());
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  // await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  runApp(const VendorCRMApp());
 }
 
-class VendorCRM extends StatelessWidget {
-  const VendorCRM({super.key});
+class VendorCRMApp extends StatelessWidget {
+  const VendorCRMApp({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -14,26 +18,17 @@ class VendorCRM extends StatelessWidget {
       title: 'Vendor CRM',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        primaryColor: const Color(0xFFF7941D),
-        scaffoldBackgroundColor: Colors.white,
         fontFamily: 'Roboto',
-        textTheme: const TextTheme(bodyMedium: TextStyle(color: Colors.black)),
-        appBarTheme: const AppBarTheme(
-          backgroundColor: Color(0xFFF7941D),
-          foregroundColor: Colors.white,
-          elevation: 0,
-        ),
-        elevatedButtonTheme: ElevatedButtonThemeData(
-          style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFFF7941D),
-            foregroundColor: Colors.white,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.all(Radius.circular(12)),
-            ),
-          ),
-        ),
+        primarySwatch: Colors.deepOrange,
+        scaffoldBackgroundColor: Colors.white,
+        visualDensity: VisualDensity.adaptivePlatformDensity,
       ),
-      home: const WelcomeScreen(),
+      initialRoute: '/',
+      routes: {
+        '/': (context) => const WelcomeScreen(),
+        '/login': (context) => const LoginScreen(),
+        '/signup': (context) => const SignupScreen(),
+      },
     );
   }
 }
